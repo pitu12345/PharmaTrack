@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: pharmatrack
+      POSTGRES_USER: pharmatrack
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U pharmatrack -d pharmatrack']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://pharmatrack:${POSTGRES_PASSWORD}@db:5432/pharmatrack
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      FALLBACK_URL: ${FALLBACK_URL:-}
+      FALLBACK_KEY: ${FALLBACK_KEY:-}
+      FALLBACK_MODEL: ${FALLBACK_MODEL:-}
+      SMS_ADAPTER_URL: ${SMS_ADAPTER_URL:-}
+      SMS_ADAPTER_KEY: ${SMS_ADAPTER_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=3)']
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  web:
+    build: ./frontend
+    ports: ['127.0.0.1:8080:80']
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  pgdata:

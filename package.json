@@ -1,0 +1,1 @@
+{"name":"pharmatrack-nexus-workspace","version":"3.0.0","private":true,"scripts":{"install:web":"npm --prefix frontend install","dev":"npm --prefix frontend run dev","build":"npm --prefix frontend run build","test:api":"python tests/test_api.py"}}

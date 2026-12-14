@@ -1,0 +1,9 @@
+PharmaTrack Nexus V3.4 — Evidence image print upgrade
+
+Based on the preceding V3.4 A4 Print Fix. Only frontend/src/main.tsx and frontend/src/style.css need replacement. Stop React, back up these two files, extract the ZIP into the project root, restart npm.cmd run dev, then refresh. Keep Python running.
+
+Opening a shipment retrieves its stored evidence through the existing authenticated /api/evidence/{id} endpoint. The server already checks shipment access and the evidence hash. Images are loaded into temporary browser object URLs, revoked when switching/closing records. The print button is disabled until evidence retrieval completes. Missing images are labeled and can be retried. The report shows thumbnails in the evidence register, then larger uncropped copies in a new-page appendix. All evidence entries are retained, including duplicate images. Report status and demo warnings are preserved. The browser print dialog should use A4 portrait with Headers and footers disabled.
+
+The evidence metadata API does not return a per-image uploader name, so the report does not invent it. It includes evidence type, ID, recorded timestamp, SHA-256 digest, and print operator. No OTP, authentication token, or unmasked customer mobile number is added. Printed evidence may be confidential; handle appropriately.
+
+Validation: TypeScript syntax transpilation passed; mocked authenticated fetch, 403, invalid content type and image decoding failure tests passed. Chromium printed static snapshots of the actual print component: nine saved evidence entries (18 image placements) across 7 A4 pages; one unavailable image across 6 pages with explicit warning; no evidence across 1 page. Full npm/React runtime, live evidence retrieval on your computer and Windows Edge printing remain unverified. Sample images in preview are fictional layout fixtures, not actual delivery evidence. Backend, database, Phone.Email bridge and dependencies are unchanged.

@@ -1,0 +1,7 @@
+PharmaTrack Nexus 3.0.0 — local validation
+PASS — Python source compilation (Python 3.13.5).
+PASS — FastAPI TestClient integration with temporary SQLite database:
+ login for four roles, invalid login, unauthenticated access, role restrictions, carton validation, encrypted evidence retrieval, OTP negative and positive, verified receipt, replay rejection, audit integrity, manifest creation and duplicate protection, refusal, QA review restrictions, quarantine limits, batch lookup, CSV, AI fallback, logout.
+PASS — TypeScript syntax transpilation of main.tsx and vite.config.ts with locally installed TypeScript (not a full type check or bundler build).
+NOT VERIFIED — npm installation, full React TypeScript typecheck and Vite production build; registry unreachable in build environment. No dependency lockfile generated.
+NOT VERIFIED — browser UI rendering, mobile hardware interactions, Docker build, PostgreSQL (driver/server unavailable locally), production HTTPS, real external Groq/fallback/SMS/ERP integrations, independent security audit, regulatory acceptance.
